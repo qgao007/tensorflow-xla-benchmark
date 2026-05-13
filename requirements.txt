@@ -1,0 +1,80 @@
+# Core TensorFlow with Intel optimizations
+# Using nightly build to match your environment
+tf-nightly==2.22.0.dev0
+tf-keras-nightly==2.21.0.dev2026051009
+tf-estimator-nightly==2.16.0.dev2024012409
+tensorflow-addons==0.23.0
+
+# TensorBoard for visualization
+tb-nightly==2.20.0a20250717
+tensorboard-data-server==0.7.2
+
+# HuggingFace ecosystem for BERT
+transformers==4.54.1
+datasets==4.8.5
+evaluate==0.4.6
+tokenizers==0.21.4
+huggingface_hub==0.36.2
+safetensors==0.7.0
+
+# Scientific computing
+numpy==2.4.4
+scipy==1.17.1
+pandas==3.0.2
+
+# JAX (optional, for comparison)
+jax==0.4.38
+jaxlib==0.4.38
+
+# ML utilities
+scikit-learn>=1.0.0
+ml-dtypes==0.5.1
+
+# Data processing
+pyarrow==24.0.0
+xxhash==3.7.0
+
+# Logging and monitoring
+tqdm==4.67.1
+psutil==7.0.0
+
+# Debugging and profiling tools
+py-spy>=0.3.14
+memory-profiler>=0.61.0
+line-profiler>=4.0.0
+
+# Code quality
+pylint==2.13.9
+black>=23.0.0
+isort==5.13.2
+
+# Testing
+pytest>=7.0.0
+pytest-benchmark>=4.0.0
+
+# System utilities
+pyyaml==5.4.1
+click==8.3.3
+rich==15.0.0
+typeguard==2.13.3
+
+# Intel-specific optimizations (if available)
+# These may need to be installed separately
+# intel-tensorflow
+# intel-extension-for-tensorflow
+
+# Additional dependencies from your environment
+google-auth==2.38.0
+google-auth-oauthlib==1.0.0
+grpcio==1.59.5
+protobuf==7.34.1
+requests==2.32.3
+certifi>=2025.1.31
+charset-normalizer==3.4.1
+idna==3.10
+urllib3==2.3.0
+
+# Build and packaging tools
+wheel==0.38.0
+setuptools>=75.8.0
+packaging==23.2

@@ -1,0 +1,89 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+ENV/
+env/
+
+# TensorFlow
+*.ckpt
+*.pb
+*.pbtxt
+*.tfrecord
+*.tflite
+checkpoint
+
+# Datasets
+datasets/
+*.tar.gz
+*.zip
+*.h5
+*.hdf5
+
+# Models and checkpoints
+models/
+*.model
+*.pkl
+*.pth
+*.pt
+saved_model/
+
+# Logs and outputs
+output/
+logs/
+*.log
+xla_dumps/
+profile_output/
+*.svg
+*.data
+perf.data*
+
+# Intel Model Zoo (clone, don't commit)
+intel-models/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Profiling and debugging
+*.prof
+*.pyc
+*.pyo
+memory_profile.log
+strace.log
+
+# System
+.cache/
+tmp/
+temp/
+*.tmp
+
+# Docker volumes
+.devcontainer/devcontainer-lock.json

@@ -1,0 +1,100 @@
+{
+  "name": "Intel TensorFlow XLA Benchmark Environment",
+  "image": "ubuntu:24.04",
+
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "installOhMyZsh": false,
+      "upgradePackages": true,
+      "username": "vscode",
+      "userUid": "1000",
+      "userGid": "1000"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.10",
+      "installTools": true
+    },
+    "ghcr.io/devcontainers/features/git:1": {
+      "version": "latest"
+    }
+  },
+
+  "containerEnv": {
+    "http_proxy": "http://proxy-dmz.intel.com:912",
+    "https_proxy": "http://proxy-dmz.intel.com:912",
+    "ftp_proxy": "http://proxy-dmz.intel.com:912",
+    "no_proxy": "127.0.0.1,localhost,.intel.com",
+    "HTTP_PROXY": "http://proxy-dmz.intel.com:912",
+    "HTTPS_PROXY": "http://proxy-dmz.intel.com:912",
+    "FTP_PROXY": "http://proxy-dmz.intel.com:912",
+    "NO_PROXY": "127.0.0.1,localhost,.intel.com",
+
+    "TF_ENABLE_ONEDNN_OPTS": "1",
+    "TF_THREAD_PINNING_MODE": "none,3,400",
+    "KMP_AFFINITY": "granularity=fine,verbose,compact,1,0",
+    "OMP_NUM_THREADS": "4",
+    "KMP_BLOCKTIME": "1",
+    "KMP_SETTINGS": "1",
+    "TF_NUM_INTEROP_THREADS": "3",
+    "TF_NUM_INTRAOP_THREADS": "4"
+  },
+
+  "runArgs": [
+    "--privileged",
+    "--cap-add=SYS_PTRACE",
+    "--security-opt=seccomp=unconfined",
+    "--security-opt=apparmor=unconfined",
+    "--ulimit=memlock=-1:-1",
+    "--shm-size=16gb"
+  ],
+
+  "mounts": [
+    "source=/sys/devices/system/cpu,target=/sys/devices/system/cpu,type=bind,consistency=cached",
+    "source=/dev/cpu,target=/dev/cpu,type=bind,consistency=cached"
+  ],
+
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "ms-toolsai.jupyter",
+
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+
+        "mhutchie.git-graph",
+        "eamodio.gitlens",
+
+        "anthropic.claude-code",
+
+        "usernamehw.errorlens",
+        "oderwat.indent-rainbow",
+        "PKief.material-icon-theme"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": true,
+        "python.formatting.provider": "black",
+        "python.analysis.typeCheckingMode": "basic",
+        "files.watcherExclude": {
+          "**/.git/objects/**": true,
+          "**/.git/subtree-cache/**": true,
+          "**/node_modules/**": true,
+          "**/.hg/store/**": true,
+          "**/datasets/**": true,
+          "**/models/**": true,
+          "**/output/**": true
+        },
+        "workbench.iconTheme": "material-icon-theme"
+      }
+    }
+  },
+
+  "remoteUser": "vscode"
+}
