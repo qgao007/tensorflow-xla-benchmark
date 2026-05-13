@@ -41,6 +41,9 @@ sudo apt-get install -y \
     ltrace \
     libgomp1 \
     libomp-dev \
+    clang \
+    clangd \
+    llvm \
     vim \
     nano \
     jq
